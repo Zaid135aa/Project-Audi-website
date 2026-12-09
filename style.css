@@ -1,25 +1,463 @@
-body{
-    background-color: white;
-    color: black;
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0%;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6;
+    color: #171717;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 header {
-    background-color: black;
+    background-color: #080808;
     color: white;
-    padding: 20px;
+    padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: red;
+    min-height: 85px;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
 
+.logo h2 {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 7px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
 }
 
 nav a {
+    color: #d0d0d0;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #e00000;
+}
+
+.banner {
+    min-height: 750px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.65)), url("images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     color: white;
-     text-decoration: none;
-    margin: 10px;
+    padding: 40px 20px;
+}
+
+.banner-content {
+    max-width: 850px;
+}
+
+.banner h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 75px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.banner p {
+    font-size: 19px;
+    color: #e5e5e5;
+    margin-bottom: 35px;
+}
+
+.button {
+    display: inline-block;
+    background-color: #d90000;
+    color: white;
+    padding: 15px 35px;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.button:hover {
+    background-color: #a00000;
+    transform: translateY(-3px);
+}
+
+.page-title {
+    background: linear-gradient(135deg, #080808, #242424);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.page-title h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 45px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.page-title p {
+    color: #bdbdbd;
     font-size: 16px;
-    color: red; 
+}
+
+.intro {
+    text-align: center;
+    padding: 90px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    color: #666;
+    font-size: 17px;
+}
+
+.featured {
+    padding: 80px 7%;
+    background-color: white;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    max-width: 1250px;
+    margin: auto;
+    align-items: start;
+}
+
+.model {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.model:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.model img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    display: block;
+    padding: 15px;
+    background: linear-gradient(145deg, #eeeeee, #d9d9d9);
+}
+
+.model-content {
+    padding: 28px;
+}
+
+.model-content h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.model-content p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.model-content h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #d90000;
+}
+
+.model table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 10px;
+}
+
+.model th {
+    background-color: #151515;
+    color: white;
+    text-align: left;
+    font-weight: 700;
+}
+
+.model th,
+.model td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 13px;
+    text-align: left;
+}
+
+.model td:first-child {
+    font-weight: 600;
+    color: #333;
+}
+
+.model tr:nth-child(even) {
+    background-color: #f6f6f6;
+}
+
+.model tr:last-child td {
+    border-bottom: none;
+}
+
+.model tr:last-child td:last-child {
+    color: #d00000;
+    font-weight: 800;
+}
+
+.models-page {
+    padding: 75px 7%;
+}
+
+.price-note {
+    max-width: 1250px;
+    margin: 35px auto 0;
+    padding: 18px 22px;
+    background-color: #e8e8e8;
+    border-left: 4px solid #d90000;
+    border-radius: 5px;
+    color: #555;
+    font-size: 13px;
+}
+
+.about-section {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 0 25px;
+}
+
+.about-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.about-card {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 25px;
+    border-left: 4px solid #d90000;
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.contact-section {
+    max-width: 800px;
+    margin: 70px auto;
+    padding: 0 25px;
+}
+
+.contact-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.contact-section > p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.07);
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #d90000;
+    box-shadow: 0 0 0 3px rgba(217, 0, 0, 0.1);
+}
+
+.contact-form textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+}
+
+#form-message {
+    margin-top: 15px;
+    color: #16803c;
+    font-weight: 700;
+}
+
+footer {
+    background-color: #080808;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 60px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .banner {
+        min-height: 550px;
+    }
+
+    .banner h1 {
+        font-size: 42px;
+    }
+
+    .banner p {
+        font-size: 15px;
+    }
+
+    .page-title {
+        padding: 60px 20px;
+    }
+
+    .page-title h1 {
+        font-size: 32px;
+    }
+
+    .model-grid,
+    .models-page .model-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .model img {
+        height: 260px;
+    }
+
+    .intro h2,
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .models-page {
+        padding: 45px 5%;
+    }
+
+    .model-content {
+        padding: 22px;
+    }
+
+    .contact-form {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .model th,
+    .model td {
+        padding: 9px 7px;
+        font-size: 11px;
+    }
+
+    .logo h2 {
+        font-size: 25px;
+    }
 }
